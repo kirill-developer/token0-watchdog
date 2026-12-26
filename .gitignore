@@ -1,0 +1,25 @@
+# OS / editor artifacts
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Python caches & build outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Large / regenerable benchmark artifacts
+*.powermetrics.txt
+benchmarks/vision/data/frames/*.jpg
+benchmarks/text/data/*.jsonl
+benchmarks/text/data/exp07/
+benchmarks/results/*/arms/
+/results/
+/tmp/

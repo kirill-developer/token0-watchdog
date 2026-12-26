@@ -1,0 +1,12 @@
+{
+  "host": "http://localhost:11434",
+  "model": "gemma4:e2b",
+  "mode": "gut-logodds",
+  "log_odds_threshold": -2.0,
+  "pulse_k": 32,
+  "tau_lsh": 0.30,
+  "tau_semantic": 0.35,
+  "seed": 42,
+  "num_streams": 200,
+  "chunks_per_stream": 100
+}

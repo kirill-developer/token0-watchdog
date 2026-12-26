@@ -1,0 +1,49 @@
+name: "Benchmark Your Own Anonymized Stream"
+description: "Stress-test NonAttention on a real log/trace shape (or share offline Docker summary metrics)."
+title: "[Real-Stream] "
+labels: ["real-world-stream"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real secrets, tokens, customer PII, or proprietary hostnames.**
+        You can either share 500-2,000 anonymized lines plus 3-5 scrubbed policies here, or run the offline `nonattention-watchdog` container inside your own VPC and paste only the summary metrics JSON.
+
+  - type: checkboxes
+    id: stream_regime
+    attributes:
+      label: "Which stream regime matches your setup best?"
+      options:
+        - label: "Air-gapped / zero-egress infra & security logs (CloudTrail / K8s / SIEM)"
+        - label: "AI-agent / MCP tool-call traces"
+        - label: "Compliance / audit-trail workflow (EU AI Act Art. 50 / SOC2 / HIPAA)"
+        - label: "Edge vision / other"
+
+  - type: dropdown
+    id: primary_constraint
+    attributes:
+      label: "What breaks first if you put a small model in front of this stream?"
+      options:
+        - "Zero cloud egress / data residency"
+        - "Latency or GPU/compute cost at volume"
+        - "Regex/rules miss paraphrased policy breaches"
+        - "Auditability / explaining why an alert fired or skipped"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: volume_and_stack
+    attributes:
+      label: "Approximate daily volume, hardware & current stack"
+      placeholder: "e.g., ~200k events/day, CPU-only Linux x86 nodes, currently Sigma/Cribl/Datadog/custom regex..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: failure_example
+    attributes:
+      label: "Recent failure mode or anonymized sample / offline Docker metrics JSON"
+      placeholder: "What slipped past your existing rules (or created too many false positives)? Or paste anonymized summary metrics JSON here."
+    validations:
+      required: false

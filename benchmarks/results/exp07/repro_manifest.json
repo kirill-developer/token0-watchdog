@@ -1,0 +1,25 @@
+{
+  "benchmark": "exp07_multi_policy_compliance",
+  "mock": false,
+  "seed": 2027,
+  "git_sha": null,
+  "python": "3.10.8",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "models": {
+    "embed": "all-minilm",
+    "tier1": "gemma4:e2b",
+    "tier2": "gemma4:e4b",
+    "digests": {
+      "gemma4:e4b": "eb2177adf7646d15faead94fdad6d3e170dc8015653418a3b7d5d52a6380be5b",
+      "all-minilm": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef",
+      "gemma4:e2b": "45d11505b91d888e353859f5deeeeff3ffc9b3aa42263c00904120c53851ef96"
+    }
+  },
+  "dataset": {
+    "policies_sha256": "fe3767f85841adac474b156bb266bcc9a8df9a42be9daaced16ec3094e3baaad",
+    "cal_sha256": "2dcd73ff5b4a2cca0f08b347e610f162fb5031d2fc323e2093be310d0c813776",
+    "test_sha256": "a0f03a809eece0b8aee302c5d0aaf00e03b3ac903c3f81ae75a29c5728bcc370",
+    "cal_events": 400,
+    "test_events": 1500
+  }
+}

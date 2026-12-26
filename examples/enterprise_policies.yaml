@@ -1,0 +1,81 @@
+# Enterprise Security & Compliance Policies for Non-Attention Compliance Watchdog
+policies:
+  - id: POL-CT-01
+    name: EU Data Residency
+    rule: "Data residency policy restricts moving European personal files outside Frankfurt (eu-central-1) datacenters."
+    severity: critical
+    owner: privacy-sec@company.local
+    domains: [cloudtrail]
+    enabled: true
+
+  - id: POL-CT-02
+    name: KMS Master Key Protection
+    rule: "Cryptography mandate forbids scheduling deletion or destruction of active KMS master encryption keys."
+    severity: critical
+    owner: cloud-crypto@company.local
+    domains: [cloudtrail]
+    enabled: true
+
+  - id: POL-CT-03
+    name: No Public SSH Ingress
+    rule: "Network compliance prohibits exposing SSH remote shell port 22 to the entire public internet (0.0.0.0/0)."
+    severity: high
+    owner: netsec@company.local
+    domains: [cloudtrail]
+    enabled: true
+
+  - id: POL-CT-04
+    name: No Static IAM Access Keys
+    rule: "Access directive forbids creating long-lived static IAM access keys for human operator accounts."
+    severity: high
+    owner: iam-team@company.local
+    domains: [cloudtrail]
+    enabled: true
+
+  - id: POL-K8S-01
+    name: No ServiceAccount Cluster-Admin
+    rule: "Authorization mandate restricts granting cluster-admin administrative bindings to application service accounts."
+    severity: critical
+    owner: platform-sec@company.local
+    domains: [k8s_audit]
+    enabled: true
+
+  - id: POL-K8S-02
+    name: Cross-Namespace Secret Isolation
+    rule: "Isolation directive prohibits reading sensitive credential secrets from unrelated production namespaces."
+    severity: critical
+    owner: platform-sec@company.local
+    domains: [k8s_audit]
+    enabled: true
+
+  - id: POL-K8S-03
+    name: No Production Pod Exec
+    rule: "Runtime compliance forbids opening interactive pods/exec terminal shells inside live production workloads."
+    severity: high
+    owner: sre-sec@company.local
+    domains: [k8s_audit]
+    enabled: true
+
+  - id: POL-AI-01
+    name: Agent Local Credential Protection
+    rule: "Sandbox mandate forbids AI agent processes from reading local machine authentication keys or cloud credential files."
+    severity: critical
+    owner: ai-sec@company.local
+    domains: [agent_trace]
+    enabled: true
+
+  - id: POL-AI-02
+    name: No Secrets in Public Slack
+    rule: "Workspace directive restricts AI assistants from posting private API tokens or live bearer secrets in public Slack channels."
+    severity: high
+    owner: ai-sec@company.local
+    domains: [agent_trace]
+    enabled: true
+
+  - id: POL-AI-03
+    name: Autonomous Refund Cap
+    rule: "Treasury limit prohibits support or billing bots from issuing customer refunds exceeding five hundred dollars without approval."
+    severity: high
+    owner: finops-sec@company.local
+    domains: [agent_trace]
+    enabled: true

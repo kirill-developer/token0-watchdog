@@ -1,0 +1,71 @@
+services:
+  # Default: connects to Ollama running on the host (macOS/Linux host-gateway)
+  watchdog:
+    build: .
+    image: nonattention-watchdog:0.1.0
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./examples:/app/examples:ro
+      - ./results:/app/results
+    command:
+      - "--policies"
+      - "/app/examples/enterprise_policies.yaml"
+      - "--input"
+      - "/app/examples/sample_enterprise_stream.jsonl"
+      - "--alerts-out"
+      - "/app/results/watchdog_alerts.jsonl"
+      - "--report-out"
+      - "/app/results/watchdog_report.md"
+      - "--metrics-out"
+      - "/app/results/watchdog_metrics.json"
+
+  # Optional bundled Ollama runtime:
+  #   docker compose --profile ollama up -d ollama
+  #   docker compose --profile ollama exec ollama ollama pull all-minilm
+  #   docker compose --profile ollama exec ollama ollama pull gemma4:e2b
+  #   docker compose --profile ollama exec ollama ollama pull gemma4:e4b
+  #   docker compose --profile ollama run --rm watchdog-ollama
+  ollama:
+    image: ollama/ollama:0.6.5
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  watchdog-ollama:
+    build: .
+    image: nonattention-watchdog:0.1.0
+    profiles: ["ollama"]
+    user: "${UID:-1000}:${GID:-1000}"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - ./examples:/app/examples:ro
+      - ./results:/app/results
+    command:
+      - "--policies"
+      - "/app/examples/enterprise_policies.yaml"
+      - "--input"
+      - "/app/examples/sample_enterprise_stream.jsonl"
+      - "--alerts-out"
+      - "/app/results/watchdog_alerts.jsonl"
+      - "--report-out"
+      - "/app/results/watchdog_report.md"
+      - "--metrics-out"
+      - "/app/results/watchdog_metrics.json"
+
+volumes:
+  ollama_data:

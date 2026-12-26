@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  lint-and-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ruff
+        run: pip install "ruff>=0.6,<1.0"
+      - name: Lint
+        run: ruff check src benchmarks tests
+      - name: Repository hygiene gate
+        run: |
+          set -euo pipefail
+          if find . -name '*.powermetrics.txt' | grep -q .; then
+            echo "ERROR: Raw *.powermetrics.txt files must not be tracked."
+            exit 1
+          fi
+          if git grep -nE '(-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9_]{10,}|github_pat_[A-Za-z0-9_]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9]{20,})' -- ':!.github/workflows/ci.yml'; then
+            echo "ERROR: Potential secret or credential detected in tracked files."
+            exit 1
+          fi
+          if git grep -n '/Users/' -- ':!.github/workflows/ci.yml' | grep -v '/Users/alice'; then
+            echo "ERROR: Real local /Users/ path detected in tracked files."
+            exit 1
+          fi
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package with test/vision/bench extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[vision,bench,dev]"
+      - name: Run full CPU-only test suite (zero skips)
+        run: |
+          pytest -v --strict-markers
+
+  smoke-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        run: pip install -e ".[vision,bench]"
+      - name: Watchdog offline mock CLI smoke
+        run: |
+          nonattention-watchdog \
+            --policies examples/enterprise_policies.yaml \
+            --input examples/sample_enterprise_stream.jsonl \
+            --mock \
+            --alerts-out /tmp/na_alerts.jsonl \
+            --report-out /tmp/na_report.md \
+            --metrics-out /tmp/na_metrics.json
+          test -s /tmp/na_alerts.jsonl
+          test -s /tmp/na_report.md
+          test -s /tmp/na_metrics.json
+      - name: Exp 07 offline mock benchmark smoke
+        run: |
+          MOCK=1 PYTHON=python3 ./benchmarks/text/run_exp07.sh
+          test -s /tmp/exp07_mock_out/exp07_report.json
+          test -s /tmp/exp07_mock_out/exp07_pareto.svg
+          test -s /tmp/exp07_mock_out/exp07_breakdown.svg
+          test -s /tmp/exp07_mock_out/exp07_ablation.svg
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Watchdog CPU-only container
+        run: docker build -t nonattention-watchdog:ci .
+      - name: Run offline mock container with non-root bind mount
+        run: |
+          mkdir -p /tmp/na_docker_out
+          chmod 0777 /tmp/na_docker_out
+          docker run --rm -v /tmp/na_docker_out:/app/results nonattention-watchdog:ci \
+            --policies /app/examples/enterprise_policies.yaml \
+            --input /app/examples/sample_enterprise_stream.jsonl \
+            --mock \
+            --alerts-out /app/results/alerts.jsonl \
+            --report-out /app/results/report.md \
+            --metrics-out /app/results/metrics.json
+          test -s /tmp/na_docker_out/alerts.jsonl
+          test -s /tmp/na_docker_out/report.md
+          test -s /tmp/na_docker_out/metrics.json

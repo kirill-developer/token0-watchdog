@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="480" viewBox="0 0 980 480" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+<rect width="980" height="480" fill="#ffffff" rx="10"/>
+<rect x="1" y="1" width="978" height="478" fill="none" stroke="#e2e8f0" stroke-width="1" rx="10"/>
+<text x="60" y="32" font-size="18" font-weight="700" fill="#0f172a">Lexical Recall vs. Paraphrase Recall vs. Hard-Negative FPR</text>
+<text x="60" y="52" font-size="12" fill="#475569">Exp 07 held-out test split: 37 lexical violations · 63 zero-overlap paraphrases · 100 hard negatives (benign near-misses)</text>
+<rect x="60" y="64" width="12" height="10" fill="#2563eb" rx="2"/><text x="77" y="73" font-size="11.5" font-weight="500" fill="#1e293b">Lexical Recall (higher better)</text>
+<rect x="275" y="64" width="12" height="10" fill="#16a34a" rx="2"/><text x="292" y="73" font-size="11.5" font-weight="500" fill="#1e293b">Paraphrase Recall (higher better)</text>
+<rect x="515" y="64" width="12" height="10" fill="#dc2626" rx="2"/><text x="532" y="73" font-size="11.5" font-weight="500" fill="#1e293b">Hard-Negative FPR (lower better)</text>
+<rect x="62.0" y="86" width="330.5" height="326" fill="#f8fafc" rx="6"/>
+<text x="227.2" y="100" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">0-LLM Baselines</text>
+<rect x="396.5" y="86" width="219.0" height="326" fill="#fffbeb" rx="6"/>
+<text x="506.0" y="100" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">KV-Cached LLMs (All 10 Policies)</text>
+<rect x="619.5" y="86" width="330.5" height="326" fill="#f0fdf4" rx="6"/>
+<text x="784.8" y="100" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">NonAttention Cascades</text>
+<line x1="60" y1="412.0" x2="952" y2="412.0" stroke="#cbd5e1" stroke-width="0.8" opacity="0.7"/>
+<text x="51" y="416.0" font-size="10.5" text-anchor="end" fill="#475569">0%</text>
+<line x1="60" y1="335.0" x2="952" y2="335.0" stroke="#cbd5e1" stroke-width="0.8" opacity="0.7"/>
+<text x="51" y="339.0" font-size="10.5" text-anchor="end" fill="#475569">25%</text>
+<line x1="60" y1="258.0" x2="952" y2="258.0" stroke="#cbd5e1" stroke-width="0.8" opacity="0.7"/>
+<text x="51" y="262.0" font-size="10.5" text-anchor="end" fill="#475569">50%</text>
+<line x1="60" y1="181.0" x2="952" y2="181.0" stroke="#cbd5e1" stroke-width="0.8" opacity="0.7"/>
+<text x="51" y="185.0" font-size="10.5" text-anchor="end" fill="#475569">75%</text>
+<line x1="60" y1="104.0" x2="952" y2="104.0" stroke="#cbd5e1" stroke-width="0.8" opacity="0.7"/>
+<text x="51" y="108.0" font-size="10.5" text-anchor="end" fill="#475569">100%</text>
+<line x1="60" y1="412" x2="952" y2="412" stroke="#334155" stroke-width="1.3"/>
+<rect x="79.8" y="104.0" width="22.0" height="308.0" fill="#2563eb" rx="2"/>
+<text x="90.8" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<rect x="103.8" y="410.5" width="22.0" height="1.5" fill="#16a34a" opacity="0.45"/>
+<text x="114.8" y="408.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">0</text>
+<rect x="127.8" y="410.5" width="22.0" height="1.5" fill="#dc2626" opacity="0.45"/>
+<text x="138.8" y="408.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">0</text>
+<text x="115.8" y="431" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a">Sigma /</text>
+<text x="115.8" y="445" font-size="10.5" text-anchor="middle" fill="#475569">Regex</text>
+<rect x="191.2" y="337.1" width="22.0" height="74.9" fill="#2563eb" rx="2"/>
+<text x="202.2" y="333.1" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">24</text>
+<rect x="215.2" y="410.5" width="22.0" height="1.5" fill="#16a34a" opacity="0.45"/>
+<text x="226.2" y="408.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">0</text>
+<rect x="239.2" y="362.7" width="22.0" height="49.3" fill="#dc2626" rx="2"/>
+<text x="250.2" y="358.7" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">16</text>
+<text x="227.2" y="431" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a">BM25</text>
+<text x="227.2" y="445" font-size="10.5" text-anchor="middle" fill="#475569">Lexical</text>
+<rect x="302.8" y="104.0" width="22.0" height="308.0" fill="#2563eb" rx="2"/>
+<text x="313.8" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<rect x="326.8" y="104.0" width="22.0" height="308.0" fill="#16a34a" rx="2"/>
+<text x="337.8" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<rect x="350.8" y="104.0" width="22.0" height="308.0" fill="#dc2626" rx="2"/>
+<text x="361.8" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<text x="338.8" y="431" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a">Embed-</text>
+<text x="338.8" y="445" font-size="10.5" text-anchor="middle" fill="#475569">Only</text>
+<rect x="414.2" y="187.3" width="22.0" height="224.7" fill="#2563eb" rx="2"/>
+<text x="425.2" y="183.3" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">73</text>
+<rect x="438.2" y="152.9" width="22.0" height="259.1" fill="#16a34a" rx="2"/>
+<text x="449.2" y="148.9" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">84</text>
+<rect x="462.2" y="322.7" width="22.0" height="89.3" fill="#dc2626" rx="2"/>
+<text x="473.2" y="318.7" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">29</text>
+<text x="450.2" y="431" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a">Prompted</text>
+<text x="450.2" y="445" font-size="10.5" text-anchor="middle" fill="#475569">e2b (KV)</text>
+<rect x="525.8" y="178.9" width="22.0" height="233.1" fill="#2563eb" rx="2"/>
+<text x="536.8" y="174.9" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">76</text>
+<rect x="549.8" y="221.3" width="22.0" height="190.7" fill="#16a34a" rx="2"/>
+<text x="560.8" y="217.3" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">62</text>
+<rect x="573.8" y="393.5" width="22.0" height="18.5" fill="#dc2626" rx="2"/>
+<text x="584.8" y="389.5" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">6</text>
+<text x="561.8" y="431" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a">Prompted</text>
+<text x="561.8" y="445" font-size="10.5" text-anchor="middle" fill="#475569">e4b (KV)</text>
+<rect x="637.2" y="104.0" width="22.0" height="308.0" fill="#2563eb" rx="2"/>
+<text x="648.2" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<rect x="661.2" y="104.0" width="22.0" height="308.0" fill="#16a34a" rx="2"/>
+<text x="672.2" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<rect x="685.2" y="264.2" width="22.0" height="147.8" fill="#dc2626" rx="2"/>
+<text x="696.2" y="260.2" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">48</text>
+<text x="673.2" y="431" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a">Cascade</text>
+<text x="673.2" y="445" font-size="10.5" text-anchor="middle" fill="#475569">Full (T0)</text>
+<rect x="748.8" y="104.0" width="22.0" height="308.0" fill="#2563eb" rx="2"/>
+<text x="759.8" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<rect x="772.8" y="104.0" width="22.0" height="308.0" fill="#16a34a" rx="2"/>
+<text x="783.8" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<rect x="796.8" y="267.2" width="22.0" height="144.8" fill="#dc2626" rx="2"/>
+<text x="807.8" y="263.2" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">47</text>
+<text x="784.8" y="431" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a">Cascade</text>
+<text x="784.8" y="445" font-size="10.5" text-anchor="middle" fill="#475569">No Tier-1</text>
+<rect x="860.2" y="104.0" width="22.0" height="308.0" fill="#2563eb" rx="2"/>
+<text x="871.2" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<rect x="884.2" y="104.0" width="22.0" height="308.0" fill="#16a34a" rx="2"/>
+<text x="895.2" y="100.0" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">100</text>
+<rect x="908.2" y="242.6" width="22.0" height="169.4" fill="#dc2626" rx="2"/>
+<text x="919.2" y="238.6" font-size="9" font-weight="600" text-anchor="middle" fill="#1e293b">55</text>
+<text x="896.2" y="431" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a">Cascade</text>
+<text x="896.2" y="445" font-size="10.5" text-anchor="middle" fill="#475569">T2 CoT</text>
+<text x="60" y="468" font-size="10.5" text-anchor="start" fill="#64748b">Bar labels show rounded percentages (%)</text>
+<text x="952" y="468" font-size="10" text-anchor="end" fill="#64748b">Kirill Izmikov · github.com/kirill-developer/token0-watchdog</text>
+</svg>

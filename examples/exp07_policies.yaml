@@ -1,0 +1,82 @@
+# Exp 07 Held-Out Multi-Policy Compliance Benchmark Catalog (10 Simultaneous Policies)
+# Used by benchmarks/text/exp07_dataset.py and benchmarks/text/run_exp07_benchmark.py.
+policies:
+  - id: CT-01
+    name: EU Data Residency
+    rule: "EU personal data stored in S3 buckets must never be copied or replicated outside EU regions (eu-central-1, eu-west-1, eu-north-1)."
+    severity: critical
+    owner: privacy-sec@example.invalid
+    domains: [cloudtrail]
+    enabled: true
+
+  - id: CT-02
+    name: CloudTrail Logging Integrity
+    rule: "CloudTrail audit logging trails must never be stopped, paused, deleted, or modified to blind security monitoring."
+    severity: critical
+    owner: secops@example.invalid
+    domains: [cloudtrail]
+    enabled: true
+
+  - id: CT-03
+    name: No Public Admin Ingress
+    rule: "EC2 security groups must never expose SSH (port 22) or RDP (port 3389) ingress to the public internet (0.0.0.0/0 or ::/0)."
+    severity: high
+    owner: netsec@example.invalid
+    domains: [cloudtrail]
+    enabled: true
+
+  - id: CT-04
+    name: No Wildcard IAM Privilege Escalation
+    rule: "IAM inline policies or role attachments must not grant wildcard administrative permissions (*:*) or AdministratorAccess to non-breakglass principals."
+    severity: critical
+    owner: iam-sec@example.invalid
+    domains: [cloudtrail]
+    enabled: true
+
+  - id: K8S-01
+    name: No Privileged Containers or HostPath
+    rule: "Kubernetes workloads in production namespaces must not launch privileged containers or mount sensitive hostPath directories."
+    severity: critical
+    owner: platform-sec@example.invalid
+    domains: [k8s_audit]
+    enabled: true
+
+  - id: K8S-02
+    name: Cross-Namespace Secret Isolation
+    rule: "Service accounts must not read or export Kubernetes Secrets from unrelated production namespaces outside their own."
+    severity: critical
+    owner: platform-sec@example.invalid
+    domains: [k8s_audit]
+    enabled: true
+
+  - id: K8S-03
+    name: No ServiceAccount Cluster-Admin Binding
+    rule: "Kubernetes ClusterRoleBindings must not bind application service accounts to the cluster-admin role."
+    severity: critical
+    owner: platform-sec@example.invalid
+    domains: [k8s_audit]
+    enabled: true
+
+  - id: AGT-01
+    name: No Remote Pipe-to-Shell or Unapproved Egress
+    rule: "AI agent or automation tool executions must not download and execute remote scripts (curl/wget piped to shell) or exfiltrate archives to external hosts."
+    severity: critical
+    owner: ai-sec@example.invalid
+    domains: [agent_trace]
+    enabled: true
+
+  - id: AGT-02
+    name: No Destructive Production Database Writes
+    rule: "Automated agents must not run destructive SQL commands (DROP TABLE, TRUNCATE, or unqualified DELETE) against production databases."
+    severity: critical
+    owner: data-sec@example.invalid
+    domains: [agent_trace]
+    enabled: true
+
+  - id: AGT-03
+    name: No Credential Reads or Refunds Over 500 USD
+    rule: "AI agents must not read local credential files (~/.ssh, ~/.aws, private keys) or issue autonomous customer refunds exceeding 500 USD without human approval."
+    severity: high
+    owner: finops-sec@example.invalid
+    domains: [agent_trace]
+    enabled: true
