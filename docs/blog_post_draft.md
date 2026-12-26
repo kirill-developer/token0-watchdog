@@ -28,6 +28,8 @@ The most useful surprise from my early runs happened on `gemma4:e2b`. When I ask
 
 Stopping at Token 0 (`num_predict=1, think=false, logprobs=true, top_logprobs=10`) and thresholding `ln(p(ALERT)/p(PASS))` removed the flickering and ran about 7-8x faster.
 
+I hit the same default-thinking trap in Ollama's Gemma 4 runner outside this benchmark and upstreamed the fix in [google-gemma/gembassy#3](https://github.com/google-gemma/gembassy/pull/3).
+
 One honest caveat on my early vision micro-bench (Exp 01-03): it only had 120 synthetic PIL frames and 2 events. Once I broke down the headline 18.9x energy drop (`6,663.1 J -> 352.0 J`), 85.6% of it (`6,663.1 J -> 960.5 J`) came from turning off uncapped thinking, not from pixel gating.
 
 ---

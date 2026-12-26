@@ -22,6 +22,8 @@ I built this to test a practical question: how do you run a local LLM over conti
 
 Full write-up and methodology: [Why Turning Off "Thinking" Made My Local LLM Smarter](docs/blog_post_draft.md).
 
+Related upstream fix: [google-gemma/gembassy#3](https://github.com/google-gemma/gembassy/pull/3) (disabling default Gemma 4 thinking in Ollama under tight token budgets).
+
 ```mermaid
 flowchart LR
     A["Incoming Log / Trace"] --> B["Stage 0: CPU Embed + Top-k Policies"]
