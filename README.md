@@ -7,6 +7,8 @@
 
 > Ignore by default. Wake on surprise.
 
+![token0-watchdog: Ignore by default. Wake on surprise.](docs/assets/token0-watchdog-banner.png)
+
 MIT-licensed Python library, CLI, and benchmark for running local open-weight models (Ollama) over security logs without running full chain-of-thought on every event. The Python package is `nonattention` and the CLI command is `nonattention-watchdog`.
 
 I built this to test a practical question: how do you run a local LLM over continuous security logs without burning seconds of chain-of-thought on every routine event?
